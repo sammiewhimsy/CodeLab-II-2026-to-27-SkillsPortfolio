@@ -89,6 +89,13 @@ easyanswer1.grid(row=2,column=0)
 easysubmit1 = Button(easyframe,text="Submit",font=('Roboto',10),padx=10,fg="#503B58",bg="#FFFFFF",command=observesAnswerEasy)
 easysubmit1.grid(row=2,column=1)
 
+easyquestion2 = Label(easyframe, text=question,font=('Roboto',15),fg="#503B58",bg="#FFFFFF")
+easyquestion2.grid(row=3,column=0)
+easyanswer2 = Entry(easyframe,font=('Roboto',15),fg="#503B58",bg="#FFFFFF",textvariable=userAnswer)
+easyanswer2.grid(row=4,column=0)
+easysubmit2 = Button(easyframe,text="Submit",font=('Roboto',10),padx=10,fg="#503B58",bg="#FFFFFF",command=observesAnswerEasy)
+easysubmit2.grid(row=4,column=1)
+
 # easyquestion1 = Label(easyframe, text=question,font=('Roboto',15),fg="#503B58",bg="#FFFFFF")
 # easyquestion1.pack(anchor=W,padx=15)
 # easyanswer1 = Entry(easyframe,font=('Roboto',15),fg="#503B58",bg="#FFFFFF",textvariable=userAnswer)
