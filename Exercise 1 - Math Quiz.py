@@ -13,8 +13,15 @@ result = StringVar()
 roundnumber = StringVar()
 score = IntVar()
 daround = IntVar()
-level = StringVar(value="Easy")
+level = StringVar()
 difficultylevel = {"Easy": (1, 10), "Medium": (10, 50), "Hard": (20, 80)}
+
+## 1. OK SO FOR STRINGVAR() AND INTVAR()
+# what's up it's me!!!!!!! ok so like. stringvar makes it easier to update and clear stuff
+# and uhhh maybe even typing but yeah
+# intvar so the program keeps the int values and uhh doesn't struggle with. whatever goes
+# on in the back. erm i should explain better later...
+## 2. setting level value to easy by default bc 
 
 def DaQuizOfAllTiem():
     lownumba, highnumba = difficultylevel[level.get()]
@@ -26,8 +33,8 @@ def DaQuizOfAllTiem():
     answer.set(eval(f"{numerouno}{operatorbeam}{numerodos}"))
     useranswer.set("")
 
-def open_level(lvl, frame):
-    level.set(lvl)
+def open_level(lebelap, frame):
+    level.set(lebelap) # like that five four three two one let's go level up song haha i'm funny
     score.set(0)
     daround.set(0)
     result.set("")
@@ -59,8 +66,8 @@ def check():
 
 homeframe = Frame(mathables,bg="#F5E1FB")
 homeframe.place(x=0,y=0,width=400,height=400)
-left = Frame(homeframe,bg="#503B58")
-left.pack(side=LEFT,fill=Y)
+homeframeleftside = Frame(homeframe,bg="#503B58")
+homeframeleftside.pack(side=LEFT,fill=Y)
 Label(homeframe,text="Math Quiz!",font=("Roboto", 20),bg="#503B58",
       fg="white",padx=15,pady=8).pack(pady=40)
 
@@ -95,7 +102,7 @@ for diff in difficultylevel:
                           command=homeframe.tkraise)
     returnbubbon.pack(pady=10)
 
-    difficultyselection = Button(left,text=diff,font=("Roboto", 15),fg="white",bg="#503B58",
+    difficultyselection = Button(homeframeleftside,text=diff,font=("Roboto", 15),fg="white",bg="#503B58",
                         width=12,command=lambda l=diff, fr=daquiz: open_level(l, fr))
     difficultyselection.pack(padx=20, pady=20)
 
