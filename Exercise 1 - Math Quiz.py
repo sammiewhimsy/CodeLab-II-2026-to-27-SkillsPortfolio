@@ -73,7 +73,7 @@ Label(homeframe,text="Math Quiz!",font=("Roboto", 20),bg="#503B58",
 
 #############################################
 
-for diff in difficultylevel:
+for diff in difficultylevel: # loops the three difficulties so i don't need to add it 3 times... nice!
     daquiz = Frame(mathables,bg="white")
     daquiz.place(x=0,y=0,width=400,height=400)
     difficultylabel = Label(daquiz,text=f"{diff} Difficulty",font=("Roboto", 18),
