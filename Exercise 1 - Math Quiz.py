@@ -16,14 +16,13 @@ daround = IntVar()
 level = StringVar()
 difficultylevel = {"Easy": (1, 10), "Medium": (10, 50), "Hard": (20, 80)}
 
-## 1. OK SO FOR STRINGVAR() AND INTVAR()
+# OK SO FOR STRINGVAR() AND INTVAR()
 # hi, it's Samantha!!!!!!! ok so like. stringvar makes it easier to update and clear stuff
 # and uhhh maybe even for the input as well, but yeah.
 # intvar so the program keeps the int values and uhh doesn't struggle with. whatever goes
 # on in the back. erm i should explain better later...
-## 2. got a dictionary
 
-def DaQuizOfAllTiem():
+def DaQuizOfAllTiem(): # these are for the questions !
     lownumba, highnumba = difficultylevel[level.get()]
     numerouno = randint(lownumba, highnumba) # the first number from the two in the quiz!
     numerodos = randint(lownumba, highnumba) # the second number from the two in the quiz!!
@@ -34,10 +33,10 @@ def DaQuizOfAllTiem():
     roundnumber.set(f"Round {daround.get()}/10") # shows the current number of the round or
                                                 # if the user has finished the quiz!
     question.set(f"{numerouno} {operatorbeam} {numerodos} equals?") # the question!!!!!!
-    answer.set(eval(f"{numerouno}{operatorbeam}{numerodos}")) # evaluates the user's answer!
+    answer.set(eval(f"{numerouno}{operatorbeam}{numerodos}")) # evaluates the answer!
     useranswer.set("") # it;s like this so there won't be text in the entry widget :)
 
-def open_level(lebelap, frame):
+def open_level(lebelap, frame): # to switch frames and pick levels !
     level.set(lebelap) # like that five four three two one let's go level up song haha i'm funny
     score.set(0) # this sets the initial score to zero!
     daround.set(0) # okay so if i do 1, it goes to 2... so it's 0... yay!
@@ -47,8 +46,8 @@ def open_level(lebelap, frame):
     DaQuizOfAllTiem()
     frame.tkraise() # raaaaaise the frame!
 
-def check():
-    if daround.get() > 10:
+def check(): # this checks answers and also handles the progress of rounds in the quiz !
+    if daround.get() > 10: # so we don't go over 10 rounds !
         return
     try:
         if int(useranswer.get()) == answer.get(): # gets users input...
