@@ -1,22 +1,26 @@
 from tkinter import *
+import random # imported this so we could get the random jokes!
 funnykoke = Tk() # i made a typo when trying to type "joke" but i thought it was funny so i will keep it
 funnykoke.title('Joke Central')
 funnykoke.geometry('400x430')
 funnykoke.config(bg="#FFFFFF")
-import random
 
 # functions idk
 def show_first_joke():
     with open('randomJokes.txt','r') as THEJOKESOAT: 
-        first_joke_woah = THEJOKESOAT.readlines()
-        first_random_joke = random.choice(first_joke_woah)
+        first_joke_woah = THEJOKESOAT.readlines() # reads one line of a joke!
+        first_random_joke = random.choice(first_joke_woah) # gets a random joke from 
+                                # the txt file!!
         jokelabelwoah.config(text=first_random_joke)
-        telljoke.config(state=DISABLED) # so the button won't function after clicking
+        telljoke.config(state=DISABLED) # so the button won't function after clicking.
+                                # one-time click button kind of thing
 def next_joke():
     with open('randomJokes.txt','r') as THEJOKESOAT: 
-        thejokewoah = THEJOKESOAT.readlines() # read one line of a joke
-        jokerandomizer = random.choice(thejokewoah) # to get a random joke
-        jokelabelwoah.config(text=jokerandomizer) # to change text in this specific uhh label
+        thejokewoah = THEJOKESOAT.readlines()
+        jokerandomizer = random.choice(thejokewoah) 
+        jokelabelwoah.config(text=jokerandomizer) 
+        # it's the same as the first function, but i added it to
+        # change text in this specific label
 
 # uhhhhhhhhhhhhhhhhhhhhhhhhh header
 blueframelol = Frame(bg="#7DB3B2")
@@ -29,8 +33,6 @@ divider.place(x=0,y=83)
 
 telljoke = Button(text="Alexa, tell me a joke!",font=('Tahoma',15),bg="#7DB3B2",padx=15,command=show_first_joke)
 telljoke.place(x=83,y=106)
-
-# lowk this should appear after pressing the button !!!!!!!!!!! or have placeholder text, at least
 
 jokesboxoutlime = Frame(bg="#7DB3B2") # there's probably a better way to add borders but idk
 jokesboxoutlime.place(width=350,height=130,x=26,y=165) # typo butsure

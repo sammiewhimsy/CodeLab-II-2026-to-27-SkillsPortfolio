@@ -1,5 +1,5 @@
 from tkinter import *
-from random import randint, choice
+from random import randint,choice
 mathables = Tk()
 mathables.title("Math Quiz")
 mathables.geometry("400x400")
@@ -17,52 +17,58 @@ level = StringVar()
 difficultylevel = {"Easy": (1, 10), "Medium": (10, 50), "Hard": (20, 80)}
 
 ## 1. OK SO FOR STRINGVAR() AND INTVAR()
-# what's up it's me!!!!!!! ok so like. stringvar makes it easier to update and clear stuff
-# and uhhh maybe even typing but yeah
+# hi, it's Samantha!!!!!!! ok so like. stringvar makes it easier to update and clear stuff
+# and uhhh maybe even for the input as well, but yeah.
 # intvar so the program keeps the int values and uhh doesn't struggle with. whatever goes
 # on in the back. erm i should explain better later...
-## 2. setting level value to easy by default bc 
+## 2. got a dictionary
 
 def DaQuizOfAllTiem():
     lownumba, highnumba = difficultylevel[level.get()]
-    numerouno, numerodos = randint(lownumba, highnumba), randint(lownumba, highnumba)
+    numerouno = randint(lownumba, highnumba) # the first number from the two in the quiz!
+    numerodos = randint(lownumba, highnumba) # the second number from the two in the quiz!!
+                # ok so like it picks a number from the given difficulty range!
+                # i.e. Easy: low = 1 + high = 10 ! yay!
     operatorbeam = choice(["+", "-", "*"])
     daround.set(daround.get() + 1)
-    roundnumber.set(f"Round {daround.get()}/10")
-    question.set(f"{numerouno} {operatorbeam} {numerodos} =")
-    answer.set(eval(f"{numerouno}{operatorbeam}{numerodos}"))
-    useranswer.set("")
+    roundnumber.set(f"Round {daround.get()}/10") # shows the current number of the round or
+                                                # if the user has finished the quiz!
+    question.set(f"{numerouno} {operatorbeam} {numerodos} equals?") # the question!!!!!!
+    answer.set(eval(f"{numerouno}{operatorbeam}{numerodos}")) # evaluates the user's answer!
+    useranswer.set("") # it;s like this so there won't be text in the entry widget :)
 
 def open_level(lebelap, frame):
     level.set(lebelap) # like that five four three two one let's go level up song haha i'm funny
-    score.set(0)
-    daround.set(0)
-    result.set("")
+    score.set(0) # this sets the initial score to zero!
+    daround.set(0) # okay so if i do 1, it goes to 2... so it's 0... yay!
+    result.set("") # this is for the text that tells the user if they are correct or incorrect!
+                    # it's blank here since it'd be awkward to show one or the other when the
+                    # user hasn't even answered...
     DaQuizOfAllTiem()
-    frame.tkraise()
+    frame.tkraise() # raaaaaise the frame!
 
 def check():
     if daround.get() > 10:
         return
     try:
-        if int(useranswer.get()) == answer.get():
-            score.set(score.get() + 1)
+        if int(useranswer.get()) == answer.get(): # gets users input...
+            score.set(score.get() + 1) # adds score if correct!
             result.set("Correct!")
         else:
             result.set(f"Incorrect. :(")
     except ValueError:
-        result.set("Enter a number")
-
-    if daround.get() == 10:
-        roundnumber.set("Finished")
-        question.set(f"Final Score: {score.get()}/10")
-        daround.set(11)
+        result.set("Int values only!") # the entry widget only accepts int values, and will
+                                        # consider anything else wrong. incorrectbuzzer
+    if daround.get() == 10: # 10 is the set number for the rounds, and this is for if the
+                            # user reaches round 10!
+        roundnumber.set("Finished!!!")
+        question.set(f"Final Score: {score.get()}/10") # displays the score after getting it!
     else:
         DaQuizOfAllTiem()
 
 #############################################
 
-# HOME FRAM!!! #
+# HOME FRAME!!! #
 
 homeframe = Frame(mathables,bg="#F5E1FB")
 homeframe.place(x=0,y=0,width=400,height=400)
@@ -103,7 +109,7 @@ for diff in difficultylevel: # loops the three difficulties so i don't need to a
     returnbubbon.pack(pady=10)
 
     difficultyselection = Button(homeframeleftside,text=diff,font=("Roboto", 15),fg="white",bg="#503B58",
-                        width=12,command=lambda l=diff, fr=daquiz: open_level(l, fr))
+                        width=12,command=lambda l=diff,fr=daquiz:open_level(l, fr))
     difficultyselection.pack(padx=20, pady=20)
 
 homeframe.tkraise()

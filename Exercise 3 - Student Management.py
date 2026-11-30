@@ -7,26 +7,29 @@ stu_manage.geometry('400x520')
 #############################################
 
 def switching_frames(frame):
-    frame.tkraise()
+    frame.tkraise() # raising frames yippee!
 
 def studentinfo():
     with open("studentMarks.txt",'r') as THELISTOAT:
         allstuinfoyay = THELISTOAT.read()
         textwidi.delete("1.0",END)
         textwidi.insert(END,allstuinfoyay)
+# shows all student info! also deletes text if there are any (like if the user
+        # selects this button again so whatever was there previously won't show up)
 
 def highmarksinfo():
     with open("highestMarks.txt",'r') as thehighmarks:
         highmarkshere = thehighmarks.read()
         textwidi.delete("1.0",END)
         textwidi.insert(END,highmarkshere)
+# deletes previous text and insert txt file for the high marks
 
 def lowmarksinfo():
     with open("lowestMarks.txt",'r') as thelowmarks:
         lowmarkshere = thelowmarks.read()
-        #textwidi.config(text="")
         textwidi.delete("1.0",END)
         textwidi.insert(END,lowmarkshere)
+# deletes previous text and insert txt file for the low marks
 
 def selectedname(studentchoice):
     textwidi.delete("1.0",END)
@@ -70,6 +73,8 @@ def selectedname(studentchoice):
             with open("LesFerdinand.txt",'r') as individualstudent:
                     studentinfo = individualstudent.read()
                     textwidi.insert("1.0",studentinfo)
+# this is so inefficient but basically this is a function with if and elif to show each
+# student's data with txt files i manually made...
 
 nameslistchoice = [
     "John Curry",
@@ -84,8 +89,8 @@ nameslistchoice = [
     "Les Ferdinand"
     ]
 
-choiceclicked = StringVar()
-choiceclicked.set(nameslistchoice[0])
+choiceclicked = StringVar() # stringvar so the content gets updated easily!!!
+choiceclicked.set(nameslistchoice[0]) # shows John's name first for the drop down button
 
 ####################################################################################
 
@@ -197,27 +202,14 @@ homewhiteframe.place(y=134)
 homegrayframe = Frame(all_stu_records,bg="#FFFFFF",width=360,height=390)
 homegrayframe.place(x=20,y=134)
 
-#### highest to lowest grade AND lowest to highest grade
-
 #### student information
 
 textwidi = Text(all_stu_records,width=40,height=20,
                 bg="#FFFFFF",font=('Tahoma',12),wrap="word",
                 fg="#221F4C",borderwidth=0)
 textwidi.place(x=20,y=134)
-# stuinfo_here = Label(all_stu_records,text="",font=('Tahoma',12),
-                     #wraplength=290,justify="left",
-                     #bg="#FFFFFF",fg="#221F4C")
-# tuinfo_here.place(x=40,y=145)
 
 all_stu_records.place(x=0,y=0,width=400,height=600)
-
-# Students Name
-# Students Number
-# Total coursework mark
-# Exam Mark
-# Overall percentage (coursework and examination marks contributing in direct proportion to the marks available i.e. the percentage is based on the potential total of 160 marks).
-# Student grade ( ‘A’ for 70%+, ‘B’ for 60%-69%, ‘C’ for 50%-59%, ‘D’ for 40%-49%, ‘F’ for under 40% )
 
 ####################################################################################
 
